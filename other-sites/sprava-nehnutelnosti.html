@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Správa nehnuteľností Košice – VLDS, s.r.o.</title>
     <link rel="stylesheet" href="../style.css" />
+    <script>
+      document.documentElement.className = "js";
+    </script>
   </head>
 
-  <body class="home">
+  <body class="inner">
     <a class="skip" href="#content">Preskočiť na obsah</a>
     <header class="header top">
       <div class="wrap bar">
@@ -19,12 +22,42 @@
             aria-expanded="false"
             aria-controls="menu"
           >
-            <span>Menu</span
-            ><span class="bars" aria-hidden="true"></span>
+            <span>Menu</span><span class="bars" aria-hidden="true"></span>
           </button>
         </div>
       </div>
     </header>
+
+    <div class="menu" id="menu" hidden>
+      <div class="wrap">
+        <ul>
+          <li>
+            <a class="big" href="vedenie-uctovnictva.html">
+              <span class="menu_number" aria-hidden="true">01</span>
+              <span>Vedenie účtovníctva</span>
+            </a>
+          </li>
+          <li>
+            <a class="big" href="danove-poradenstvo.html">
+              <span class="menu_number" aria-hidden="true">02</span>
+              <span>Daňové poradenstvo</span>
+            </a>
+          </li>
+          <li>
+            <a class="big" href="sprava-nehnutelnosti.html">
+              <span class="menu_number" aria-hidden="true">03</span>
+              <span>Správa nehnuteľností</span>
+            </a>
+          </li>
+          <li>
+            <a class="big" href="contact.html">
+              <span class="menu_number" aria-hidden="true">04</span>
+              <span>Kontakt</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
 
     <main id="content">
       <section class="title">
@@ -36,7 +69,10 @@
             </ol>
           </nav>
           <p class="eyebrow">Správa nehnuteľností</p>
-          <h1>Správa nehnuteľností</h1>
+          <h1>
+            <span class="w"><span style="--i: 0">Správa</span></span>
+            <span class="w"><span style="--i: 1">nehnuteľností</span></span>
+          </h1>
           <p class="lead">
             Postaráme sa o správu nehnuteľností na základe vzájomne dohodnutej
             zmluvy.
@@ -46,23 +82,25 @@
 
       <section class="statement">
         <div class="wrap narrow">
-          <h2>Čo zahŕňa</h2>
+          <h2 class="reveal">Čo zahŕňa</h2>
           <ul class="tick">
-            <li>Rozsah služieb podľa zmluvy</li>
-            <li>Jasná komunikácia a pravidelná odozva</li>
-            <li>Ponuka na mieru</li>
+            <li class="reveal" style="--d: 0">Rozsah služieb podľa zmluvy</li>
+            <li class="reveal" style="--d: 1">
+              Jasná komunikácia a pravidelná odozva
+            </li>
+            <li class="reveal" style="--d: 2">Ponuka na mieru</li>
           </ul>
           <h2>Ako spolupracujeme</h2>
           <ol class="steps">
-            <li>
+            <li class="reveal" style="--d: 0">
               <h3>Napíšete nám</h3>
               <p>Stručne opíšete, čo potrebujete.</p>
             </li>
-            <li>
+            <li class="reveal" style="--d: 1">
               <h3>Pošleme ponuku</h3>
               <p>Dohodneme rozsah a cenu.</p>
             </li>
-            <li>
+            <li class="reveal" style="--d: 2">
               <h3>Začíname spolupracovať</h3>
               <p>Dohodnutý postup, jasná komunikácia.</p>
             </li>
@@ -72,7 +110,7 @@
 
       <section class="cooperation">
         <div class="wrap">
-          <p class="eyebrow">Spolupráca</p>
+          <p class="eyebrow reveal">Spolupráca</p>
           <a class="question" href="contact.html"
             >Máte záujem? Napíšte nám. <span aria-hidden="true">→</span></a
           >
@@ -82,7 +120,7 @@
 
     <footer class="footer">
       <div class="wrap">
-        <p class="little">účtovníctvo · dane · nehnuteľnosti</p>
+        <p class="little reveal">účtovníctvo · dane · nehnuteľnosti</p>
         <div class="grid footer_grid">
           <div>
             <h2>VLDS, s.r.o.</h2>
@@ -111,9 +149,7 @@
             <h2>Služby</h2>
             <ul class="footer_services">
               <li>
-                <a href="danove-poradenstvo.html"
-                  >Daňové poradenstvo</a
-                >
+                <a href="danove-poradenstvo.html">Daňové poradenstvo</a>
               </li>
               <li>
                 <a href="vedenie-uctovnictva.html">Účtovníctvo</a>
@@ -138,11 +174,13 @@
         <div class="legal">
           <span>© 2007–2026 VLDS, s.r.o.</span>
           <span
-            ><a href="../legal/ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></span
+            ><a href="../legal/ochrana-osobnych-udajov.html"
+              >Ochrana osobných údajov</a
+            ></span
           >
         </div>
       </div>
     </footer>
-    <script src="../main.js"></script>
+    <script src="../main.js?v=2"></script>
   </body>
 </html>

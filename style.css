@@ -6,7 +6,7 @@
   --gold: #c9a66b;
   --muted: #4f5a6e;
   --font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --ease: cubic-bezier(0.25, 0.75, 0.25, 1)
+  --ease: cubic-bezier(0.25, 0.75, 0.25, 1);
 }
 
 /* BASE */
@@ -21,7 +21,10 @@ html {
 
 body {
   margin: 0;
-  font: 1.25rem/1.7 "Segoe UI", Roboto, sans-serif;
+  font:
+    1.25rem/1.7 "Segoe UI",
+    Roboto,
+    sans-serif;
   color: var(--color);
   background: var(--background);
   animation: fade 1s var(--ease);
@@ -114,7 +117,6 @@ h3 {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
-  mix-blend-mode: difference;
   background: var(--background);
   border-bottom: 1px solid var(--line);
   transition:
@@ -165,6 +167,75 @@ h3 {
   transform: scaleX(1);
 }
 
+.bars {
+  width: 28px;
+  height: 14px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  position: relative;
+  transition: 0.5s;
+}
+
+.js .home .header.top {
+  background: transparent;
+  border-color: transparent;
+  color: white;
+}
+
+/* MENU */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: var(--color);
+  color: white;
+  overflow: auto;
+  padding: 7rem 0 3rem;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.menu.is-open {
+  opacity: 1;
+}
+
+.menu:not(.is-open) {
+  pointer-events: none;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu .big {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  font: 500 clamp(2rem, 6vw, 4rem)/1.2 var(--font);
+  text-decoration: none;
+  margin-top: 1.2rem;
+  transition:
+    color 0.3s,
+    transform 0.3s var(--ease);
+}
+
+.menu_number {
+  color: var(--gold);
+  font: 500 1rem/1 var(--font);
+  letter-spacing: 0.08em;
+}
+
+.menu .big:hover {
+  color: var(--gold);
+  transform: translateX(1rem);
+}
+
 .menu_button {
   display: flex;
   align-items: center;
@@ -176,21 +247,6 @@ h3 {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-}
-
-.bars {
-  width: 28px;
-  height: 14px;
-  border-top: 2px solid;
-  border-bottom: 2px solid;
-  position: relative;
-  transition: 0.5s;
-}
-
-.home .header.top {
-  background: transparent;
-  border-color: transparent;
-  color: white;
 }
 
 /* HOME: HERO */
@@ -219,10 +275,34 @@ h3 {
 }
 
 .hero h1 {
-  display: inline-block;
-  overflow: hidden;
   vertical-align: top;
   padding-bottom: 0.1em;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80%);
+  opacity: 0.4;
+  animation: float 16s ease-in-out infinite alternate;
+}
+
+.o1 {
+  width: 42vmax;
+  height: 42vmax;
+  background: var(--muted);
+  top: -12vmax;
+  right: -8vmax;
+}
+
+.o2 {
+  width: 30vmax;
+  height: 30vmax;
+  background: var(--gold);
+  bottom: -14vmax;
+  left: -6vmax;
+  animation-delay: -8s;
+  opacity: 0.2;
 }
 
 .button {
@@ -251,6 +331,17 @@ h3 {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--color);
+}
+
+.scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  width: 2px;
+  height: 56px;
+  background: linear-gradient(var(--gold), transparent);
+  transform-origin: top;
+  animation: cue 2s ease-in-out infinite;
 }
 
 /* HOME: MESSAGE */
@@ -380,13 +471,6 @@ h3 {
 
 .navigation a:hover {
   text-decoration: underline;
-}
-
-.nav_text {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.1rem;
 }
 
 .tick {
@@ -615,6 +699,8 @@ textarea:focus {
 }
 
 .map {
+  position: relative;
+  isolation: isolate;
   height: 380px;
   border-radius: 14px;
   margin: 1rem 0 0.5rem;
@@ -626,10 +712,67 @@ textarea:focus {
   font-size: 1rem;
 }
 
+/* Scroll reveal */
+.js .reveal {
+  opacity: 0;
+  transform: translate(36px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
+  transition-delay: calc(var(--d, 0) * 120ms);
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/*  */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1rem;
+}
+
+.w > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: up 1s var(--ease) forwards;
+  animation-delay: calc(var(--i) * 90ms + 250ms);
+}
+
 /* ANIMATIONS */
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translate(-6vmax, 5vmax) scale(1.15);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: scale(0);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes up {
+  to {
+    transform: none;
   }
 }
 
@@ -652,5 +795,10 @@ textarea:focus {
     animation: none !important;
     transition: none !important;
     scroll-behavior: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
