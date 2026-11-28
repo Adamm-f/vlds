@@ -4,9 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>VLDS, s.r.o.</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <script>
       document.documentElement.className = "js";
+      setTimeout(function () {
+        if (!window.siteReady) document.documentElement.className = "";
+      }, 3000);
     </script>
   </head>
 
@@ -32,29 +35,36 @@
       <div class="wrap">
         <ul>
           <li>
-            <a class="big" href="other-sites/vedenie-uctovnictva.html">
+            <a class="big" href="/index.html">
               <span class="menu_number" aria-hidden="true">01</span>
+              <span>Domov</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="big" href="other-sites/vedenie-uctovnictva.html">
+              <span class="menu_number" aria-hidden="true">02</span>
               <span>Vedenie účtovníctva</span>
             </a>
           </li>
 
           <li>
             <a class="big" href="other-sites/danove-poradenstvo.html">
-              <span class="menu_number" aria-hidden="true">02</span>
+              <span class="menu_number" aria-hidden="true">03</span>
               <span>Daňové poradenstvo</span>
             </a>
           </li>
 
           <li>
             <a class="big" href="other-sites/sprava-nehnutelnosti.html">
-              <span class="menu_number" aria-hidden="true">03</span>
+              <span class="menu_number" aria-hidden="true">04</span>
               <span>Správa nehnuteľností</span>
             </a>
           </li>
 
           <li>
             <a class="big" href="other-sites/contact.html">
-              <span class="menu_number" aria-hidden="true">04</span>
+              <span class="menu_number" aria-hidden="true">05</span>
               <span>Kontakt</span>
             </a>
           </li>
@@ -244,6 +254,6 @@
         </div>
       </div>
     </footer>
-    <script src="main.js?v=2"></script>
+    <script src="main.js?v=3"></script>
   </body>
 </html>

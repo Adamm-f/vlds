@@ -30,6 +30,10 @@ body {
   animation: fade 1s var(--ease);
 }
 
+body.lock {
+  overflow: hidden;
+}
+
 a {
   color: inherit;
   text-underline-offset: 4px;
@@ -116,13 +120,23 @@ h3 {
 .header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 60;
+  z-index: 55;
   background: var(--background);
   border-bottom: 1px solid var(--line);
   transition:
     transform 0.3s var(--ease),
     background 0.3s,
     color 0.3s;
+}
+
+.header.hide {
+  transform: translatey(-100%);
+}
+
+.lock .header {
+  background: transparent;
+  color: white;
+  border-color: transparent;
 }
 
 .bar {
@@ -715,7 +729,7 @@ textarea:focus {
 /* Scroll reveal */
 .js .reveal {
   opacity: 0;
-  transform: translate(36px);
+  transform: translateY(36px);
   transition:
     opacity 1s var(--ease),
     transform 1s var(--ease);
