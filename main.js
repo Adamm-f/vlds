@@ -4,28 +4,35 @@
       "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
     L_JS =
       "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
-    loading;
+    loading = null,
+    callbacks = [];
+
   function leaflet(cb) {
     if (window.L) return cb();
+    callbacks.push(cb);
     if (!loading) {
+      loading = true;
       var c = d.createElement("link");
       c.rel = "stylesheet";
       c.href = L_CSS;
       d.head.appendChild(c);
-      loading = [];
+
       var s = d.createElement("script");
       s.src = L_JS;
       s.onload = function () {
-        loading.forEach(function (f) {
+        var queued = callbacks.splice(0);
+        queued.forEach(function (f) {
           f();
         });
       };
       d.head.appendChild(s);
     }
-    loading.push(cb);
   }
+
   function initMap(det) {
     var el = det.querySelector(".map");
+    if (!el) return;
+
     if (el.dataset.ready) {
       el._m &&
         setTimeout(function () {
@@ -61,4 +68,4 @@
     });
     if (det.open) initMap(det);
   });
-})
+})();
