@@ -38,7 +38,7 @@
       window.requestAnimationFrame(function () {
         menu.classList.add("is-open");
       });
-      
+
       d.body.classList.add("lock");
       var firstLink = menu.querySelector("a");
       if (firstLink) firstLink.focus();
@@ -67,6 +67,14 @@
     menu.addEventListener("click", function (e) {
       if (e.target.closest("a")) setMenu(false);
     });
+
+    var mc = menu.querySelector(".menu_close");
+    if (mc) {
+      mc.addEventListener("click", function () {
+        setMenu(false);
+        mb.focus();
+      });
+    }
   }
 
   /* Interactive map */
