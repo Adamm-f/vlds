@@ -1,81 +1,81 @@
 (function () {
   window.siteReady = true;
 
-  var d = document,
-    h = d.querySelector(".header"),
-    mb = d.querySelector(".menu_button"),
-    menu = d.querySelector(".menu"),
-    last = 0;
+  var d = document
+    // h = d.querySelector(".header"),
+    // // mb = d.querySelector(".menu_button"),
+    // // menu = d.querySelector(".menu"),
+    // last = 0;
 
-  /* Header */
-  function onScroll() {
-    var y = window.scrollY;
+  // /* Header */
+  // function onScroll() {
+  //   var y = window.scrollY;
 
-    h.classList.toggle("top", y < 30);
-    h.classList.toggle(
-      "hide",
-      y > last && y > 260 && !d.body.classList.contains("lock"),
-    );
+  //   h.classList.toggle("top", y < 30);
+  //   h.classList.toggle(
+  //     "hide",
+  //     y > last && y > 260 && !d.body.classList.contains("lock"),
+  //   );
 
-    last = y;
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  //   last = y;
+  // }
+  // window.addEventListener("scroll", onScroll, { passive: true });
+  // onScroll();
 
-  /* Overlay menu */
-  var closeTimer;
+  // /* Overlay menu */
+  // var closeTimer;
 
-  function setMenu(o) {
-    mb.setAttribute("aria-expanded", o);
-    var label = mb.querySelector(".mt") || mb.querySelector("span");
+  // function setMenu(o) {
+  //   mb.setAttribute("aria-expanded", o);
+  //   var label = mb.querySelector(".mt") || mb.querySelector("span");
 
-    if (label) label.textContent = o ? "Zavrieť" : "Menu";
+  //   if (label) label.textContent = o ? "Zavrieť" : "Menu";
 
-    if (o) {
-      window.clearTimeout(closeTimer);
-      menu.hidden = false;
+  //   if (o) {
+  //     window.clearTimeout(closeTimer);
+  //     menu.hidden = false;
 
-      window.requestAnimationFrame(function () {
-        menu.classList.add("is-open");
-      });
+  //     window.requestAnimationFrame(function () {
+  //       menu.classList.add("is-open");
+  //     });
 
-      d.body.classList.add("lock");
-      var firstLink = menu.querySelector("a");
-      if (firstLink) firstLink.focus();
-    } else {
-      menu.classList.remove("is-open");
-      d.body.classList.remove("lock");
+  //     d.body.classList.add("lock");
+  //     var firstLink = menu.querySelector("a");
+  //     if (firstLink) firstLink.focus();
+  //   } else {
+  //     menu.classList.remove("is-open");
+  //     d.body.classList.remove("lock");
 
-      closeTimer = window.setTimeout(function () {
-        menu.hidden = true;
-      }, 400);
-    }
-  }
+  //     closeTimer = window.setTimeout(function () {
+  //       menu.hidden = true;
+  //     }, 400);
+  //   }
+  // }
 
-  if (mb && menu) {
-    mb.addEventListener("click", function () {
-      setMenu(mb.getAttribute("aria-expanded") !== "true");
-    });
+  // if (mb && menu) {
+  //   mb.addEventListener("click", function () {
+  //     setMenu(mb.getAttribute("aria-expanded") !== "true");
+  //   });
 
-    d.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && mb.getAttribute("aria-expanded") === "true") {
-        setMenu(false);
-        mb.focus();
-      }
-    });
+  //   d.addEventListener("keydown", function (e) {
+  //     if (e.key === "Escape" && mb.getAttribute("aria-expanded") === "true") {
+  //       setMenu(false);
+  //       mb.focus();
+  //     }
+  //   });
 
-    menu.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
-    });
+  //   menu.addEventListener("click", function (e) {
+  //     if (e.target.closest("a")) setMenu(false);
+  //   });
 
-    var mc = menu.querySelector(".menu_close");
-    if (mc) {
-      mc.addEventListener("click", function () {
-        setMenu(false);
-        mb.focus();
-      });
-    }
-  }
+  //   var mc = menu.querySelector(".menu_close");
+  //   if (mc) {
+  //     mc.addEventListener("click", function () {
+  //       setMenu(false);
+  //       mb.focus();
+  //     });
+  //   }
+  // }
 
   /* Interactive map */
   var L_CSS =
@@ -133,7 +133,7 @@
         attribution: "© OpenStreetMap",
       }).addTo(m);
 
-      L.marker([la, ln]).addTo(m).bindPopup(el.dataset.label).openPopup();
+      // L.marker([la, ln]).addTo(m).bindPopup(el.dataset.label).openPopup();
 
       m.on("focus", function () {
         m.scrollWheelZoom.enable();

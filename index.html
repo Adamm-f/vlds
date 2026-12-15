@@ -4,9 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>VLDS, s.r.o.</title>
+                          <!--, daňové poradenstvo a správa nehnuteľností-->
     <meta
       name="description"
-      content="Účtovníctvo, daňové poradenstvo a správa nehnuteľností v Košiciach. Malá firma s osobným prístupom, od roku 2007."
+      content="Účtovníctvo v Košiciach. Malá firma s osobným prístupom, od roku 2007."
     />
     <!-- add when goin live -->
     <!-- <script type="application/ld+json">
@@ -41,7 +42,7 @@
     <meta property="og:description" content="Účtovníctvo, daňové poradenstvo a správa nehnuteľností v Košiciach. Malá firma s osobným prístupom, od roku 2007." />
     <meta property="og:url" content="https://YOUR-DOMAIN/" />
     -->
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <script>
       document.documentElement.className = "js";
       setTimeout(function () {
@@ -50,12 +51,12 @@
     </script>
   </head>
 
-  <body class="home">
-    <a class="skip" href="#content">Preskočiť na obsah</a>
+  <body class="content">
+    <!--<a class="skip" href="#content">Preskočiť na obsah</a>-->
     <header class="header top">
       <div class="wrap bar">
-        <a class="logo" href="index.html">VLDS, s.r.o.</a>
-        <div class="right">
+        <a class="logo">VLDS, s.r.o.</a>
+        <!-- <div class="right">
           <a class="contact" href="other-sites/contact.html">Kontakt</a>
           <button
             class="menu_button"
@@ -64,11 +65,73 @@
           >
             <span>Menu</span><span class="bars" aria-hidden="true"></span>
           </button>
-        </div>
+        </div> -->
       </div>
     </header>
 
-    <div class="menu" id="menu" hidden>
+    <main id="content">
+      <section class="hero">
+        <div class="wrap">
+          <div class="grid contact_grid">
+            <div class="reveal">
+              <details class="address" open>
+                <summary>Štúrova 3/6, 040 01 Košice – mestská časť Juh</summary>
+                <div
+                  class="map"
+                  data-lat="48.716152"
+                  data-lng="21.258461"
+                  data-label="VLDS, s.r.o., Štúrova 3/6"
+                  role="region"
+                  aria-label="Interaktívna mapa"
+                ></div>
+
+                <a
+                  class="ext"
+                  href="https://www.google.com/maps/search/?api=1&query=%C5%A0t%C3%BArova%203/6%2C%20040%2001%20Ko%C5%A1ice"
+                  target="_blank"
+                  rel="noopener"
+                  >Otvoriť v Google Maps ↗</a
+                >
+              </details>
+
+              <p>
+                <strong>E-mail</strong>
+                <br />
+                <a href="mailto:v.spernoga@vlds.eu">v.spernoga@vlds.eu</a>
+              </p>
+            </div>
+            <aside
+              class="hero_details reveal"
+              style="--d: 1"
+              aria-label="Informácie o spoločnosti"
+            >
+              <section>
+                <h2>Služby</h2>
+                <ul class="hero_services">
+                  <li>Daňové poradenstvo</li>
+                  <li>Účtovníctvo</li>
+                  <li>Správa nehnuteľností</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2>Identifikácia</h2>
+                <dl class="hero_identity">
+                  <dt>IČO</dt>
+                  <dd>43859992</dd>
+                  <dt>DIČ</dt>
+                  <dd>2022498390</dd>
+                  <dt>IČ DPH</dt>
+                  <dd>SK2022498390</dd>
+                </dl>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- <div class="menu" id="menu" hidden>
       <button class="menu_close" type="button">
         Zavrieť <span aria-hidden="true">✕</span>
       </button>
@@ -110,10 +173,9 @@
           </li>
         </ul>
       </div>
-    </div>
+    </div> -->
 
-    <main id="content">
-      <section class="hero">
+      <!-- <section class="hero">
         <div class="orb o1"></div>
         <div class="orb o2"></div>
         <div class="wrap">
@@ -132,18 +194,18 @@
           >
         </div>
         <span class="scroll" aria-hidden="true"></span>
-      </section>
+      </section> -->
 
-      <section class="message">
+      <!-- <section class="message">
         <div class="wrap">
           <p class="reveal">
             Komunikujte priamo s nami.
             <em>Bez sprostredkovateľov, bez zbytočných rečí.</em>
           </p>
         </div>
-      </section>
+      </section> -->
 
-      <section class="services">
+      <!-- <section class="services">
         <div class="wrap">
           <p class="eyebrow reveal">Služby</p>
           <h2 class="reveal">Čo robíme</h2>
@@ -197,9 +259,9 @@
             </a>
           </div>
         </div>
-      </section>
+      </section> -->
 
-      <section class="procedure">
+      <!-- <section class="procedure">
         <div class="wrap">
           <p class="eyebrow reveal">Postup</p>
           <h2 class="reveal">Ako to funguje</h2>
@@ -218,9 +280,9 @@
             </li>
           </ol>
         </div>
-      </section>
+      </section> -->
 
-      <section class="cooperation">
+      <!-- <section class="cooperation">
         <div class="wrap">
           <p class="eyebrow reveal">Spolupráca</p>
           <a
@@ -230,12 +292,11 @@
             >Máte záujem? Napíšte nám. <span aria-hidden="true">→</span></a
           >
         </div>
-      </section>
-    </main>
+      </section> -->
 
     <footer class="footer">
       <div class="wrap">
-        <p class="little">účtovníctvo · dane · nehnuteľnosti</p>
+        <!-- <p class="little">účtovníctvo · dane · nehnuteľnosti</p>
         <div class="grid footer_grid">
           <div>
             <h2>VLDS, s.r.o.</h2>
@@ -258,9 +319,9 @@
               >
             </details>
             <p><a href="mailto:v.spernoga@vlds.eu">v.spernoga@vlds.eu</a></p>
-          </div>
+          </div> -->
 
-          <div>
+          <!-- <div>
             <h2>Služby</h2>
             <ul class="footer_services">
               <li>
@@ -278,9 +339,9 @@
               </li>
               <li><a href="other-sites/contact.html">Kontakt</a></li>
             </ul>
-          </div>
+          </div> -->
 
-          <div>
+          <!-- <div>
             <h2>Identifikácia</h2>
             <dl>
               <dt>IČO</dt>
@@ -291,7 +352,7 @@
               <dd>SK2022498390</dd>
             </dl>
           </div>
-        </div>
+        </div> -->
 
         <div class="legal">
           <span>© 2007–2026 VLDS, s.r.o.</span>
@@ -303,6 +364,6 @@
         </div>
       </div>
     </footer>
-    <script src="main.js?v=4"></script>
+    <script src="main.js?v="></script>
   </body>
 </html>
