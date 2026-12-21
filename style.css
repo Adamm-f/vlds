@@ -344,18 +344,20 @@ p {
 }
 
 .contact_grid {
-  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  grid-template-columns: minmax(20rem, 1.15fr) minmax(50rem, 0.85fr);
   align-items: center;
+  gap: 10rem;
+  font-size: larger;
 }
 
 .hero_details {
-  display: grid;
-  gap: 2.5rem;
+  display: flex ;
+  gap: 10rem;
 }
 
 .hero_details h2 {
   color: var(--gold);
-  font: 600 0.75rem/1.4 var(--sans);
+  font: 800 0.75rem/1.4 var(--sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin: 0 0 1rem;
@@ -849,6 +851,7 @@ textarea:focus {
 /* ADDRESS AND MAP */
 .address {
   margin: 0.6rem 0 1.4rem;
+  
 }
 
 .address summary {
@@ -878,7 +881,8 @@ textarea:focus {
 .map {
   position: relative;
   isolation: isolate;
-  height: 380px;
+  height: 260px;
+  width: 320px;
   border-radius: 14px;
   margin: 1rem 0 0.5rem;
   background: #e8e4da;
